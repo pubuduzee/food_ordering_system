@@ -3,3 +3,4 @@ flask-session
 flask-mail
 cs50
 werkzeug
+gunicorn
