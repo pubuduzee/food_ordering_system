@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block body %}
+<h2>Manage Menu</h2>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Item name" required class="form-control mb-2">
+    <input type="number" name="price" placeholder="Price" required class="form-control mb-2">
+    <input type="date" name="date" required class="form-control mb-2">
+    <button class="btn btn-primary">Add Item</button>
+</form>
+
+<hr>
+
+<h3>Menu Items</h3>
+<table class="table table-striped">
+    <tr>
+        <th>Item</th><th>Price</th><th>Date</th>
+    </tr>
+    {% for m in items %}
+    <tr>
+        <td>{{ m.item_name }}</td>
+        <td>{{ m.price }}</td>
+        <td>{{ m.available_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/supplier/dashboard" class="btn btn-secondary">Back</a>
+{% endblock %}

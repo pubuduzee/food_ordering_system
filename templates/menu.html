@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h2 class="mb-4">Today's Lunch Menu</h2>
+
+{% if items %}
+<form action="/order" method="post" class="card p-4 shadow-sm">
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Item</th>
+                <th>Price ($)</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.price }}</td>
+            <td>
+                <input type="number"
+                       name="quantity_{{ item.id }}"
+                       value="0"
+                       min="0"
+                       class="form-control"
+                >
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary mt-3">Place Order</button>
+</form>
+
+{% else %}
+    <p class="alert alert-warning mt-3">No menu items available today.</p>
+{% endif %}
+
+<a href="/" class="btn btn-secondary mt-3">&larr; Back to Home</a>
+
+{% endblock %}

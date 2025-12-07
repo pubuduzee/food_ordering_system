@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="width: 380px; border-radius: 20px;">
+
+        <h2 class="text-center mb-4" style="color:#4e73df; font-weight:700;">
+            Supplier Login
+        </h2>
+
+        <form action="/supplier/login" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">Username</label>
+                <input type="text" class="form-control" name="username" id="username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" name="password" id="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2"
+                    style="background:#4e73df; border:none;">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center mt-3" style="font-size: 13px;">
+            <a href="/login" class="text-decoration-none">← Back to Customer Login</a>
+        </p>
+        <p class="text-center mt-3">
+            <a href="/supplier/register">New Supplier? Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

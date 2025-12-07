@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Order History
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <!-- Back Button -->
+    <a href="/" class="btn btn-secondary mb-3">← Back</a>
+
+    <h2 class="mb-4 text-primary">Order History</h2>
+
+    {% if history %}
+        <table class="table table-striped table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history[:5] %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.item_name }}</td>
+                    <td>{{ row.price }}</td>
+                    <td>{{ row.quantity }}</td>
+                    <td>{{ row.ordered_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p class="text-muted">Showing latest 5 orders only.</p>
+
+    {% else %}
+        <p class="text-muted">You have no order history yet.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

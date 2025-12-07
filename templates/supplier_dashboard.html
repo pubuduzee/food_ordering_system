@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<style>
+    .dashboard-box {
+        background: linear-gradient(135deg, #6a89ff, #a3b8ff);
+        padding: 40px;
+        border-radius: 20px;
+        color: white;
+        max-width: 750px;
+        margin: auto;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .dashboard-title {
+        font-size: 2.4rem;
+        font-weight: 800;
+    }
+
+    .dashboard-btn {
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .dashboard-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    .btn-menu {
+        background: #ffffff;
+        color: #4e73df;
+    }
+
+    .btn-orders {
+        background: #ffdd57;
+        color: #6b4e00;
+    }
+
+    .btn-logout {
+        background: #ff6b6b;
+        color: white;
+    }
+</style>
+
+<div class="dashboard-box mt-5">
+
+    <h2 class="dashboard-title mb-4">Supplier Dashboard</h2>
+    <p class="lead">Manage your meal menu and track customer orders</p>
+
+    <div class="d-flex flex-column gap-3 mt-4">
+
+        <a href="/supplier/menu" class="btn dashboard-btn btn-menu w-100">
+            📋 Manage Menu Items
+        </a>
+
+        <a href="/supplier/orders" class="btn dashboard-btn btn-orders w-100">
+            🛒 View Customer Orders
+        </a>
+
+        <a href="/logout" class="btn dashboard-btn btn-logout w-100">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="text-center p-5 rounded-4 shadow"
+     style="background: #f8f9ff; max-width: 600px; margin:auto; border-left: 6px solid #4e73df;">
+
+    <h1 class="fw-bold" style="color:#4e73df;">Welcome!</h1>
+    <p class="lead text-muted">Hello, you are logged in.</p>
+
+    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/menu" class="btn btn-outline-primary btn-lg px-4">🍽️ Menu</a>
+        <a href="/history" class="btn btn-outline-secondary btn-lg px-4">📜 Order History</a>
+        <a href="/logout" class="btn btn-outline-danger btn-lg px-4">🚪 Logout</a>
+    </div>
+
+</div>
+{% endblock %}

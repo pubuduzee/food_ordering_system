@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4 fw-bold" style="color:#4e73df;">
+        🛒 Customer Orders
+    </h2>
+
+    {% if orders %}
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead style="background:#4e73df; color:white;">
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Total (¥)</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.username }}</td>
+                <td>{{ order.item_name }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.price * order.quantity }}</td>
+                <td>{{ order.ordered_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <div class="alert alert-info text-center">No orders yet.</div>
+    {% endif %}
+
+    <a href="/supplier/dashboard" class="btn btn-secondary mt-3">⬅ Back to Dashboard</a>
+
+</div>
+{% endblock %}
